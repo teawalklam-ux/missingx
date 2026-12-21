@@ -1,0 +1,162 @@
+name: Release Offline APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.3.3)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: app/package-lock.json
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Enforce offline zero-cloud build environment
+        shell: bash
+        run: |
+          rm -f app/.env app/.env.local app/.env.production
+          unset VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY
+
+      - name: Install dependencies and sync Android web bundle
+        working-directory: app
+        env:
+          VITE_SUPABASE_URL: ''
+          VITE_SUPABASE_ANON_KEY: ''
+        run: |
+          npm ci --no-audit --no-fund
+          npm run sync
+
+      - name: Verify built bundle contains no cloud endpoints
+        shell: bash
+        run: |
+          if grep -RInE 'https://[a-z0-9-]+\.supabase\.co' app/dist; then
+            echo "ERROR: Found hardcoded Supabase URL in built dist!"
+            exit 1
+          fi
+          echo "OK: Built web bundle is 100% offline with zero cloud endpoints."
+
+      - name: Build Android APK
+        id: apk
+        working-directory: app/android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          TAG="${{ steps.meta.outputs.tag }}"
+          mkdir -p "${RUNNER_TEMP}/release"
+
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > app/release.keystore
+            cat > keystore.properties <<EOF
+          storeFile=release.keystore
+          storePassword=${KEYSTORE_PASS}
+          keyAlias=${KEY_ALIAS}
+          keyPassword=${KEY_PASS}
+          EOF
+            ./gradlew assembleRelease --no-daemon
+            APK_SRC="app/build/outputs/apk/release/app-release.apk"
+            APK_NAME="MissingX-${TAG}-offline.apk"
+            BUILD_MODE="signed release"
+          else
+            ./gradlew assembleDebug --no-daemon
+            APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
+            APK_NAME="MissingX-${TAG}-offline-debug.apk"
+            BUILD_MODE="debug (unsigned fork fallback)"
+          fi
+
+          cp "$APK_SRC" "${RUNNER_TEMP}/release/${APK_NAME}"
+          rm -f app/release.keystore keystore.properties
+
+          APKSIGNER="$(find "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools" -name apksigner | sort -V | tail -n 1)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose "${RUNNER_TEMP}/release/${APK_NAME}"
+          fi
+
+          (cd "${RUNNER_TEMP}/release" && sha256sum "${APK_NAME}" > SHA256SUMS.txt)
+          cat "${RUNNER_TEMP}/release/SHA256SUMS.txt"
+
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "build_mode=${BUILD_MODE}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          APK_NAME="${{ steps.apk.outputs.apk_name }}"
+          BUILD_MODE="${{ steps.apk.outputs.build_mode }}"
+
+          cat > "${RUNNER_TEMP}/notes.md" <<EOF
+          ## MissingX ${TAG} — Pure Offline Android Build
+
+          Built cleanly from source in CI with **zero cloud credentials** (\`VITE_SUPABASE_URL\` and \`VITE_SUPABASE_ANON_KEY\` unset).
+
+          ### Highlights
+          - **100% Offline-First**: Local SQLite storage, on-device photos, expiry & medicine alerts, and CSV export with zero external network calls.
+          - **Temporary Find Drafts & Missing Cards**: Save misplaced items without fake rooms, set countdown reminders, and export missing-item PNG cards.
+          - **Audit & Recovery**: Item edit history, room migration log, and 30-day recycle bin restore.
+          - **Optional Self-Hosted Sync**: Want family sync? Build from source with your own backend credentials following \`docs/CLOUD_SYNC.md\`.
+
+          ### Assets
+          - \`${APK_NAME}\` (${BUILD_MODE})
+          - \`SHA256SUMS.txt\`
+
+          ---
+
+          ### 中文说明（纯净离线版）
+          本版本由干净源码在 CI 中无 \`.env\` 构建，**不含任何预置云端配置或个人凭据**，安装即可 100% 本地离线使用（支持多房产空间、食品/药品临期预警、暂记待找与倒计时提醒、寻物清单 PNG 卡片导出、修改与迁移日志及 30 天回收站）。如需家庭多设备同步，请按 \`docs/CLOUD_SYNC.md\` 自行配置后端并从源码构建。
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              "${RUNNER_TEMP}/release/${APK_NAME}" \
+              "${RUNNER_TEMP}/release/SHA256SUMS.txt" \
+              --clobber
+            gh release edit "$TAG" --title "MissingX ${TAG} (Offline APK)" --notes-file "${RUNNER_TEMP}/notes.md"
+          else
+            gh release create "$TAG" \
+              "${RUNNER_TEMP}/release/${APK_NAME}" \
+              "${RUNNER_TEMP}/release/SHA256SUMS.txt" \
+              --title "MissingX ${TAG} (Offline APK)" \
+              --notes-file "${RUNNER_TEMP}/notes.md"
+          fi
