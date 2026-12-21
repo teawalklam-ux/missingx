@@ -19,7 +19,7 @@ async function openDatabase() {
   let connection: SQLiteDBConnection
   if (!Capacitor.isNativePlatform()) {
     if (import.meta.env.DEV) connection = await (await import('./webPreview')).openPreview()
-    else throw new Error('请安装 Android 版妈我东西呢')
+    else throw new Error('请安装妈我东西呢 App')
   } else {
     sqlite ??= new SQLiteConnection(CapacitorSQLite)
     await sqlite.checkConnectionsConsistency()

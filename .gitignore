@@ -28,3 +28,15 @@ supabase/.temp/
 .DS_Store
 Thumbs.db
 app/android/local.properties
+
+# iOS / Xcode
+app/ios/App/Pods/
+app/ios/App/output/
+app/ios/App/build/
+app/ios/DerivedData/
+app/ios/App/App/public/
+app/ios/App/App/capacitor.config.json
+app/ios/App/App/config.xml
+app/ios/capacitor-cordova-ios-plugins/
+*.ipa
+xcuserdata/

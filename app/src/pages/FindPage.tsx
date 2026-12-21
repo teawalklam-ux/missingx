@@ -113,9 +113,9 @@ export default function FindPage({draftId,message:initial}:{draftId?:string;mess
       </div>
       {message&&<p className="notice text-sm" role="status">{message}</p>}
       <div className="png-actions mt-3">
-        {Capacitor.getPlatform()==='android' && (
+        {(Capacitor.getPlatform()==='android' || Capacitor.getPlatform()==='ios') && (
           <button className="btn" disabled={busy} onClick={()=>void process(async()=>{
-            if(await saveMissingPng(png,'gallery')) setMessage('已保存到相册「MissingX」。')
+            if(await saveMissingPng(png,'gallery')) setMessage(Capacitor.getPlatform()==='ios'?'已保存到相册。':'已保存到相册「MissingX」。')
           })}>
             <ImageDown size={18} aria-hidden="true"/>保存到相册
           </button>
