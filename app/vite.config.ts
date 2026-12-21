@@ -12,7 +12,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    fs: { deny: ['.env', '.env.*', '*.{crt,pem,keystore,jks}', '**/keystore.properties', '**/.git/**', '**/android/**'] },
-    watch: { ignored: ['**/android/**'] },
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem,keystore,jks}', '**/keystore.properties', '**/.git/**', '**/android/**', '**/ios/**'] },
+    watch: { ignored: ['**/android/**', '**/ios/**'] },
   },
 })

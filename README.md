@@ -19,7 +19,7 @@
 
 ---
 
-**MissingX** (`妈我东西呢`) is an offline-first Android home inventory app backed by local SQLite. Organize items across multiple properties and rooms, auto-calculate expiration dates from production dates and shelf life, set countdown reminders for misplaced items, export missing-item cards as PNG images, and optionally connect your own self-hosted backend for multi-device family sync.
+**MissingX** (`妈我东西呢`) is an offline-first Android and iOS home inventory app backed by local SQLite. Organize items across multiple properties and rooms, auto-calculate expiration dates from production dates and shelf life, set countdown reminders for misplaced items, export missing-item cards as PNG images, and optionally connect your own self-hosted backend for multi-device family sync.
 
 ## Core Workflows
 
@@ -46,6 +46,7 @@
 ### Prerequisites
 
 - Node.js 20+, JDK 17, and Android SDK 34
+- For iOS: macOS, Xcode with an iOS SDK, and CocoaPods
 
 ### Local Web Preview (In-Memory)
 
@@ -55,7 +56,7 @@ npm ci
 npm run dev
 ```
 
-> Browser preview uses in-memory storage and resets on reload. Production persistence runs on Android.
+> Browser preview uses in-memory storage and resets on reload. Production persistence runs on Android and iOS.
 
 ### Build Android APK
 
@@ -72,6 +73,16 @@ cd android
 ```
 
 For a signed release build (`assembleRelease`), create `app/android/keystore.properties` (excluded from Git) with `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`. Keep your signing keystore backed up separately—Android requires the same signing key for in-place upgrades.
+
+### Build an unsigned iOS IPA
+
+```bash
+cd app
+npm ci
+npm run ipa
+```
+
+This writes `app/ios/App/output/MissingX-unsigned.ipa` (`Payload/App.app`, arm64, iphoneos). Sign it with your own Apple ID or certificate using Sideloadly, AltStore, or Xcode, then install it on your device. See [docs/IOS.md](./docs/IOS.md).
 
 ## License
 

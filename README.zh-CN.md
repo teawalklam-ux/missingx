@@ -19,7 +19,7 @@
 
 ---
 
-**妈我东西呢（MissingX）** 是一款基于本地 SQLite 的离线优先 Android 家庭收纳应用。支持多房产与房间空间管理、生产日期加保质期自动推算、食品/药品临期本地通知、无假位置的暂记待找与寻物清单 PNG 导出，以及可选的自建家庭多设备同步。
+**妈我东西呢（MissingX）** 是一款基于本地 SQLite 的离线优先 Android / iOS 家庭收纳应用。支持多房产与房间空间管理、生产日期加保质期自动推算、食品/药品临期本地通知、无假位置的暂记待找与寻物清单 PNG 导出，以及可选的自建家庭多设备同步。
 
 ## 核心使用闭环
 
@@ -46,6 +46,7 @@
 ### 环境要求
 
 - Node.js 20+、JDK 17、Android SDK 34
+- iOS 构建另需 macOS、带 iOS SDK 的 Xcode，以及 CocoaPods
 
 ### 浏览器开发预览（内存模式）
 
@@ -55,7 +56,7 @@ npm ci
 npm run dev
 ```
 
-> 浏览器预览仅使用内存数据，刷新即清空；正式数据持久化运行于 Android 端。
+> 浏览器预览仅使用内存数据，刷新即清空；正式数据持久化运行于 Android 与 iOS 端。
 
 ### 构建 Android APK
 
@@ -72,6 +73,16 @@ cd android
 ```
 
 如需构建正式签名包（`assembleRelease`），请在 `app/android/keystore.properties`（已被 `.gitignore` 排除）填写 `storeFile`、`storePassword`、`keyAlias` 与 `keyPassword`。请单独妥善保管正式签名密钥，后续覆盖升级需使用同一签名。
+
+### 构建未签名 iOS IPA
+
+```bash
+cd app
+npm ci
+npm run ipa
+```
+
+产物为 `app/ios/App/output/MissingX-unsigned.ipa`（`Payload/App.app`，arm64，iphoneos）。请用自己的 Apple ID 或证书，通过 Sideloadly、AltStore 或 Xcode 签名后再安装到设备。详见 [docs/IOS.md](./docs/IOS.md)。
 
 ## 许可证
 

@@ -32,4 +32,4 @@ VITE_SUPABASE_ANON_KEY=<YOUR_PUBLISHABLE_OR_ANON_KEY>
 
 > Never embed `service_role` or admin keys in the mobile app.
 
-Rebuild with `npm run sync` and compile your APK. Once signed in under **Me → Cloud Sync**, the household owner can generate a single-use 24-hour invite code for trusted family members.
+Rebuild with `npm run sync` and compile your APK or unsigned IPA. Once signed in under **Me → Cloud Sync**, the household owner can generate a single-use 24-hour invite code for trusted family members. The publishable/anon key must be supplied at build time and is never committed to this repository.

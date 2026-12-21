@@ -45,7 +45,7 @@ small,.tag{font-size:12px}
 .thumb .pic{width:54px;height:54px}
 .m0{background:#edecfa}
 
-.home{padding:10px 22px 0;height:calc(100% - 40px);overflow:auto}
+.home{padding:calc(10px + env(safe-area-inset-top,0px)) 22px 0;height:calc(100% - 40px);overflow:auto}
 .brand{gap:10px}
 .logo{width:42px;height:42px;display:grid;place-items:center;background:var(--ind);border-radius:16px;color:white;box-shadow:0 7px 17px #6366f13b}
 .bell{position:relative;box-shadow:0 6px 18px #8799ae23}
@@ -298,7 +298,7 @@ svg{flex-shrink:0}
 .pb-safe{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:120;background:white;padding:14px 20px;white-space:nowrap;border-radius:18px;box-shadow:0 8px 28px #29335835}
 main{position:relative}
-.pagehead{padding:16px 20px 6px}
+.pagehead{padding:calc(16px + env(safe-area-inset-top,0px)) 20px 6px}
 .nav{height:auto;flex-shrink:0;padding:11px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:4}
 .home{height:100%;max-width:720px;margin:auto;padding-bottom:110px}
 .floating{position:absolute;z-index:3;bottom:0;left:0;right:0;max-width:720px;margin:auto}
@@ -327,7 +327,7 @@ input.rounded-ctrl:focus,textarea:focus-visible{box-shadow:0 0 0 3px #6366f137}
 .drop{position:fixed;z-index:91}
 .drop .opt{overflow:hidden;white-space:nowrap}
 .wheel button{padding:0 10px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.logpage{background:var(--bg);height:100%;padding-top:16px}
+.logpage{background:var(--bg);height:100%;padding-top:calc(16px + env(safe-area-inset-top,0px))}
 .logpage.overlay{position:fixed;inset:0;z-index:60;max-width:600px;margin:auto}
 .record dd,.record dt,.logpage h3{overflow-wrap:anywhere;min-width:0}
 .record dd{display:block}

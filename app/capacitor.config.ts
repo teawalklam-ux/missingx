@@ -10,6 +10,10 @@ const config: CapacitorConfig = {
   android: {
     allowMixedContent: false,
   },
+  ios: {
+    contentInset: 'automatic',
+    preferredContentMode: 'mobile',
+  },
   plugins: {
     LocalNotifications: {
       smallIcon: 'ic_stat_icon',
@@ -20,6 +24,16 @@ const config: CapacitorConfig = {
         camera: 'CameraPermission',
         photos: 'PhotosPermission',
       },
+    },
+    CapacitorSQLite: {
+      iosDatabaseLocation: 'Library/CapacitorDatabase',
+      iosIsEncryption: false,
+      iosKeychainPrefix: 'guiwei-housekeep',
+      iosBiometric: {
+        biometricAuth: false,
+        biometricTitle: '解锁妈我东西呢数据库',
+      },
+      androidIsEncryption: false,
     },
   },
 }

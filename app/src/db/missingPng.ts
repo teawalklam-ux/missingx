@@ -51,7 +51,7 @@ export async function renderMissingPng(entries:Entry[]) {
 }
 export type MissingPng=Awaited<ReturnType<typeof renderMissingPng>>
 export async function saveMissingPng(png:MissingPng, destination:'file'|'gallery'='file') {
-  if(Capacitor.getPlatform()==='android') {
+  if(Capacitor.getPlatform()==='android' || Capacitor.getPlatform()==='ios') {
     const result = await SavePng.save({data:png.data,filename:png.filename,gallery:destination==='gallery'})
     return result.saved
   }
