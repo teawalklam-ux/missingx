@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>归位 · 交互调试</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: #101216; color: #edf1f7; font: 14px/1.5 system-ui,sans-serif }
+    header,footer,nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+    header { padding: 12px 20px; background: #1b1d23; border-bottom: 1px solid #33363d }
+    strong { font-size: 17px; margin-right: auto }
+    nav { gap: 3px; padding: 3px; background: #101216; border-radius: 10px }
+    button { border: 0; border-radius: 7px; font: inherit; padding: 6px 14px; background: transparent; color: #adb5c3; cursor: pointer }
+    button:hover { color: white }
+    button[aria-pressed=true] { background: #343944; color: white }
+    main { position: relative; overflow: hidden; min-height: 0; background: radial-gradient(ellipse at center,#262b35,transparent 78%) }
+    iframe { border: none; position: absolute; top: 50%; left: 50%; transform-origin: center; border-radius: 18px; box-shadow: 0 0 0 6px #08090b,0 0 0 7px #525762,0 16px 60px #0008; background: #1c1c1e }
+    output { color: #b0bacc; font-variant-numeric: tabular-nums; min-width: 140px; text-align: right }
+    footer { justify-content:center; color: #a3adba; font-size: 12px; padding: 8px 12px 12px; text-align: center }
+    @media(max-width:620px) { header { padding: 8px; gap: 6px } nav { order: 3; width: 100% } button { flex: 1; padding-inline: 4px } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>归位 · 本机调试</strong>
+    <nav aria-label="预览尺寸">
+      <button data-size="390,844" aria-pressed="true">手机</button>
+      <button data-size="360,740">小屏手机</button>
+      <button data-size="820,1180">平板竖屏</button>
+      <button data-size="1180,820">平板横屏</button>
+    </nav>
+    <output></output>
+  </header>
+  <main><iframe src="/?preview=isolated" title="归位应用"></iframe></main>
+  <footer>本地测试数据 · 切换尺寸会保留当前操作，刷新页面会清空数据 · 云同步和系统通知请在 Android 端测试</footer>
+  <script type="module">
+    const stage = document.querySelector('main')
+    const screen = document.querySelector('iframe')
+    const buttons = [...document.querySelectorAll('nav button')]
+    function fit() {
+      const [w,h] = buttons.find(b=>b.ariaPressed==='true').dataset.size.split(',').map(Number)
+      const scale = Math.min(1,(stage.clientWidth-32)/w,(stage.clientHeight-32)/h)
+      screen.style.width = w+'px'
+      screen.style.height = h+'px'
+      screen.style.transform = 'translate(-50%,-50%) scale('+scale+')'
+      document.querySelector('output').value = w+' × '+h+' · '+Math.round(scale*100)+'%'
+    }
+    buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.ariaPressed=String(x===b)); fit()})
+    new ResizeObserver(fit).observe(stage)
+    fit()
+  </script>
+</body>
+</html>

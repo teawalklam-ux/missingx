@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="332" viewBox="0 0 1200 332" role="img" aria-labelledby="title desc">
+  <title id="title">本地优先存储与可选自建云同步架构</title>
+  <desc id="desc">展示 MissingX 默认 100% 本地离线 SQLite 运行模式，以及通过环境变量按需开启的自建云端家庭同步架构。</desc>
+
+  <rect x="1" y="1" width="1198" height="330" rx="24" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="48" y="54" fill="#1f2937" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700">本地优先架构 · 默认零云端 · 可选自建同步</text>
+  <text x="1152" y="52" text-anchor="end" fill="#059669" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">ZERO CLOUD BY DEFAULT</text>
+
+  <!-- Left Primary Panel: 100% On-Device -->
+  <g id="panel-local">
+    <rect x="48" y="82" width="504" height="218" rx="18" fill="#ffffff" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.6"/>
+    <rect x="70" y="100" width="236" height="30" rx="10" fill="#eef0ff"/>
+    <text x="188" y="121" text-anchor="middle" fill="#4f46e5" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="700">默认模式 · 100% 离线</text>
+    <text x="72" y="156" fill="#1f2937" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">纯本机运行（开箱即用）</text>
+    <text x="72" y="186" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 本地 SQLite 事务存储（物品 + 日志同事务提交）</text>
+    <text x="72" y="217" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 照片与寻物 PNG 卡保存在设备本地目录</text>
+    <text x="72" y="248" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 本地系统通知定时提醒 + 一键 CSV 导出</text>
+    <text x="72" y="279" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 不配置环境变量即完全零网络请求</text>
+  </g>
+
+  <!-- Center Optional Bridge -->
+  <g id="bridge-optional">
+    <line x1="562" y1="191" x2="664" y2="191" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 5"/>
+    <polygon points="668,191 658,185 658,197" fill="#94a3b8"/>
+    <polygon points="558,191 568,185 568,197" fill="#94a3b8"/>
+    <text x="613" y="175" text-anchor="middle" fill="#475569" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" font-weight="700">可选配置</text>
+    <text x="613" y="216" text-anchor="middle" fill="#64748b" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">.env 留空禁用</text>
+  </g>
+
+  <!-- Right Optional Panel: Self-Hosted Sync -->
+  <g id="panel-cloud">
+    <rect x="674" y="82" width="478" height="218" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <rect x="696" y="100" width="236" height="30" rx="10" fill="#e2e8f0"/>
+    <text x="814" y="121" text-anchor="middle" fill="#475569" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="700">可选项 · 自建后端</text>
+    <text x="698" y="156" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">自带家庭多设备同步</text>
+    <text x="698" y="186" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 自行部署仓库内置 cloud-setup.sql 与迁移脚本</text>
+    <text x="698" y="217" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 严格 RLS 行级隔离家庭数据与私有照片桶</text>
+    <text x="698" y="248" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• Outbox 增量推拉 + 冲突按时间戳合并</text>
+    <text x="698" y="279" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 邮箱验证码 / 链接登录 + 24h 一次性家庭邀请码</text>
+  </g>
+</svg>

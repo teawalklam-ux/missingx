@@ -1,0 +1,30 @@
+# Secrets, signing keys & local env
+app/.env
+app/.env.*
+!app/.env.example
+app/keystore/
+app/android/keystore.properties
+*.keystore
+*.jks
+
+# Build outputs & dependencies
+app/node_modules/
+app/dist/
+app/*.tsbuildinfo
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/app/src/main/assets/public/
+app/android/capacitor-cordova-android-plugins/
+
+# Local release archives, emulator artifacts & private helpers
+*.apk
+*.zip
+_release-*/
+MissingX-v*/
+.workbuddy/
+supabase/.temp/
+*.log
+.DS_Store
+Thumbs.db
+app/android/local.properties
