@@ -405,4 +405,17 @@ html.platform-ios .sheet{top:max(4px,env(safe-area-inset-top))}
 html.platform-ios .sheethead{margin-bottom:8px}
 html.platform-ios .formbody .formblock{margin-top:12px}
 html.platform-ios .actions{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-html.platform-ios .choice{height:36px}
+html.platform-ios .choice{height:44px}
+
+/* iOS polish: keep the compact layout, restore 44pt targets, and lift text that sits under 4.5:1. */
+html.platform-ios{--muted:#5a687c;--text-dim:#5a687c}
+html.platform-ios input::placeholder,html.platform-ios textarea::placeholder{color:#5a687c}
+html.platform-ios .search{color:#5a687c}
+html.platform-ios .nav button{color:#5a687c;min-height:44px}
+html.platform-ios .nav .active{color:var(--ind)}
+html.platform-ios button{min-height:44px}
+html.platform-ios .items-add{width:56px;height:56px;min-height:56px}
+html.platform-ios .count button{width:44px;height:44px}
+html.platform-ios .choice{min-height:44px}
+html.platform-ios .sheethead button,html.platform-ios .back{width:44px;height:44px}
+html.platform-ios .filter-pill{min-height:44px}
