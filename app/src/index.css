@@ -272,6 +272,7 @@ to{opacity:1;transform:none}
 
 :root{color-scheme:light;--blue:var(--ind);--green:#068564;--orange:#a65c09;--red:#cf3562;--text:var(--ink);--text-dim:var(--muted);--hairline:#e6ebf3;--light-grey:var(--bg);--mid:white}
 html,body,#root{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 main,section,aside,.lineup>span,input,textarea{min-width:0}
 button:disabled:not(.save){opacity:.55}
 .font-serif{font-family:inherit;font-weight:600}
@@ -378,3 +379,30 @@ input.rounded-ctrl:focus,textarea:focus-visible{box-shadow:0 0 0 3px #6366f137}
 input[type=checkbox]{accent-color:var(--ind)}
 @media(max-width:350px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.choice{font-size:13px}.calc{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}.calc .datebox{gap:4px}.calc .datebox input{font-size:12px}.stat{padding-inline:8px}.stats{gap:7px}.item .thumb{width:46px;height:46px}.item .thumb .pic{width:44px;height:44px}.hero .pic{width:100px;height:100px}}
 @media(min-width:1024px){.detail-pane .datebox{padding-inline:8px;gap:4px;font-size:13px}.detail-pane .calc{gap:7px}.detail-pane .choice{padding:0 3px}}
+
+/* iOS draws edge to edge, so keep the safe areas and tighten the shared spacing. */
+html.platform-ios .home{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:96px}
+html.platform-ios .home .search{margin-top:12px;height:46px;border-radius:15px}
+html.platform-ios .hero{margin-top:14px;padding:16px 18px 0}
+html.platform-ios .hero .big{font-size:36px}
+html.platform-ios .hero .pic{width:124px;height:124px}
+html.platform-ios .stats{margin-top:12px;padding:8px 0 12px;gap:8px}
+html.platform-ios .stat{padding:8px 11px}
+html.platform-ios .home .section{margin-top:14px;margin-bottom:8px}
+html.platform-ios .home .items{margin-bottom:12px}
+html.platform-ios .items .item{padding:9px 0}
+html.platform-ios .room-strip{gap:8px;padding-bottom:4px}
+html.platform-ios .room-strip button{min-width:96px;padding:10px 12px;border-radius:14px}
+html.platform-ios .floating{padding:10px 22px 10px}
+html.platform-ios .btn{height:50px}
+html.platform-ios .pagehead{padding:calc(8px + env(safe-area-inset-top,0px)) 20px 4px}
+html.platform-ios .pagehead h1{font-size:24px}
+html.platform-ios .nav{padding:8px 12px calc(6px + env(safe-area-inset-bottom,0px))}
+html.platform-ios .nav button{gap:2px}
+html.platform-ios .nav svg{height:21px}
+html.platform-ios .logpage{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+html.platform-ios .sheet{top:max(4px,env(safe-area-inset-top))}
+html.platform-ios .sheethead{margin-bottom:8px}
+html.platform-ios .formbody .formblock{margin-top:12px}
+html.platform-ios .actions{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+html.platform-ios .choice{height:36px}
